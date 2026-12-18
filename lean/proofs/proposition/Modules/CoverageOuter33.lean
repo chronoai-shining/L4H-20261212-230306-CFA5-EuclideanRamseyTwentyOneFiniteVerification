@@ -1,4 +1,5 @@
 import CoverageOuter
+import CoverageOuter25
 
 theorem ramseyOuterChecked33 : ramseyOuterScreen 33 = true := by decide +kernel
 
