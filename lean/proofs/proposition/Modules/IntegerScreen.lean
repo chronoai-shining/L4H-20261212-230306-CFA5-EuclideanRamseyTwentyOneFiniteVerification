@@ -1,9 +1,5 @@
 import IntegerCircleGap
-
-def ramseySampleCollisionDenom (i j : ℕ) : ℕ := 10 * (j - i)
-
-def ramseySampleCollisionNumerator (p sample i j k : ℕ) : ℤ :=
-  10 * (p : ℤ) * k - (sample : ℤ) * (j - i : ℕ) * (i + j : ℕ)
+import RejectArithmetic
 
 def ramseySampleIntegerGap (p m sample i j k : ℕ) : ℤ :=
   ramseyCircleGapInt (p * ramseySampleCollisionDenom i j) m

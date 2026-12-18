@@ -1,14 +1,6 @@
 import IntegerGapList
 import NormalizedScreen
 
-abbrev RamseyRejectWitness := ℕ × ℕ × ℕ × ℕ × ℕ
-
-def ramseyRejectByWitness (row : RamseyRejectWitness) : Bool :=
-  let (p, sample, i, j, k) := row
-  decide (0 < p ∧ i < j ∧
-    (((p-1)/4 : ℕ) : ℤ) * (ramseySampleCollisionDenom i j : ℤ) <
-      ramseySampleListGap p 21 sample i j k)
-
 theorem ramseyRejectByWitness_sound (row : RamseyRejectWitness)
     (good : ramseyRejectByWitness row = true) :
     ((((row.1-1)/4 : ℕ) : ℝ)) < ramseyMaxGap row.1 21 ((row.2.1 : ℝ)/10) := by

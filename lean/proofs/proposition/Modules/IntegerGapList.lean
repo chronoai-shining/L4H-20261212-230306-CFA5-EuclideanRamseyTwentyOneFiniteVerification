@@ -1,13 +1,5 @@
 import IntegerScreen
 
-def ramseyGapValues (p m : ℕ) (u beta : ℤ) : List ℤ :=
-  ((List.range m).map fun k : ℕ => (-u * (k : ℤ)^2 - beta*k) % (p : ℤ)).dedup
-
-def ramseyIntegerGapList (p m : ℕ) (u beta : ℤ) : ℤ :=
-  let values := List.insertionSort (· ≤ ·) (ramseyGapValues p m u beta)
-  let differences := (values.zip values.tail).map (fun e => e.2-e.1)
-  (differences ++ [(p : ℤ) + values.headD 0 - values.getLastD 0]).foldl max 0
-
 theorem ramseyIntegerGapList_eq (p m : ℕ) (u beta : ℤ) :
     ramseyIntegerGapList p m u beta = ramseyCircleGapInt p m u beta := by
   let phase (k : ℕ) : ℤ := (-u * (k : ℤ)^2 - beta*k) % (p : ℤ)
@@ -30,10 +22,6 @@ theorem ramseyIntegerGapList_eq (p m : ℕ) (u beta : ℤ) :
     ((xs.zip xs.tail).map (fun e => e.2-e.1) ++
       [(p : ℤ) + xs.headD 0 - xs.getLastD 0]).foldl max 0)
   rw [sameOrder]
-
-def ramseySampleListGap (p m sample i j k : ℕ) : ℤ :=
-  ramseyIntegerGapList (p * ramseySampleCollisionDenom i j) m
-    ((sample : ℤ) * (j - i : ℕ)) (ramseySampleCollisionNumerator p sample i j k)
 
 def ramseySampleListCheck (p m sample : ℕ) (num : ℤ) (den : ℕ) : Bool :=
   (ramseySampleCollisions m).all fun (i,j,k) =>

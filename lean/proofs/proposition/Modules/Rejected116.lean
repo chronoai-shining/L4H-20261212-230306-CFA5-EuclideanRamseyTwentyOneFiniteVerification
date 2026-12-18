@@ -1,4 +1,4 @@
-import RejectWitness
+import RejectArithmetic
 
 def ramseyRejectedRows116 : List RamseyRejectWitness :=
   [(61, 140, 0, 3, 1),
