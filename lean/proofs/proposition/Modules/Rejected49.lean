@@ -1,4 +1,5 @@
 import RejectArithmetic
+import Rejected48
 
 def ramseyRejectedRows49 : List RamseyRejectWitness :=
   [(58, 59, 0, 7, 4),

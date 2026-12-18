@@ -1,4 +1,5 @@
 import ScreenBanks
+import ScreenPeriod10
 
 def ramseyPeriodMask11 : ℕ := 0
 

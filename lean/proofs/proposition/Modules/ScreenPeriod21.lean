@@ -1,4 +1,5 @@
 import ScreenBanks
+import ScreenPeriod20
 
 def ramseyPeriodMask21 : ℕ := 17905567164964845456880027304220
 
