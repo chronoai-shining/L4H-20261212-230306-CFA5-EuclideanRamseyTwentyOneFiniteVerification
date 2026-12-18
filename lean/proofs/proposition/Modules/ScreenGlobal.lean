@@ -136,12 +136,12 @@ theorem ramseyGlobalClassification (p i : ℕ) (low : 9 ≤ p) (high : p ≤ 65)
   · exact ramseyPeriod64_classified i sample
   · exact ramseyPeriod65_classified i sample
 
-theorem ramseyGlobalImage : ramseyTwentyOneScreenIntervals =
+theorem ramseyGlobalImage : ramseyLocalTwentyOneScreenIntervals =
     (ramseyAllSamples.filter (fun input => ramseyScreenMaskBit (ramseyGlobalMask input.1) input.2 = true)).image
       ramseyScreenImage :=
   ramseyScreenIntervals_eq ramseyGlobalMask ramseyGlobalClassification
 
-theorem ramseyGlobalImageCard : ramseyTwentyOneScreenIntervals.card = 728 := by
+theorem ramseyGlobalImageCard : ramseyLocalTwentyOneScreenIntervals.card = 728 := by
   classical
   rw [ramseyGlobalImage, Finset.card_image_of_injective _ ramseyScreenImage_injective]
   rw [ramseyAcceptedSampleCount ramseyGlobalMask (fun p _ => ramseySampleRange_count _ _)]

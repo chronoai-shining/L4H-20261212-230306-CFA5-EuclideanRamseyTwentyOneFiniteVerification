@@ -27,15 +27,15 @@ private theorem fold_le (xs : List ℝ) (a d : ℝ) :
 
 private theorem exists_gap {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m)
     (f : ℕ → ℝ) (distinct : ∀ i < m, ∀ j < m,
-      ramseyResidue p (f i) = ramseyResidue p (f j) → i = j) (hm2 : 2 ≤ m) :
+      ramseyLocalResidue p (f i) = ramseyLocalResidue p (f j) → i = j) (hm2 : 2 ≤ m) :
     ∃ i < m, ∃ j < m, i ≠ j ∧
       ∃ e : ℝ, (e = 0 ∨ e = p) ∧
-        family p m f = ramseyResidue p (f j) + e - ramseyResidue p (f i) ∧
-        (∀ k < m, ramseyResidue p (f k) ≤ ramseyResidue p (f i) ∨
-          ramseyResidue p (f j) + e ≤ ramseyResidue p (f k)) ∧
-        (∀ k < m, ramseyResidue p (f j) + e ≤ ramseyResidue p (f k) + p) := by
+        family p m f = ramseyLocalResidue p (f j) + e - ramseyLocalResidue p (f i) ∧
+        (∀ k < m, ramseyLocalResidue p (f k) ≤ ramseyLocalResidue p (f i) ∨
+          ramseyLocalResidue p (f j) + e ≤ ramseyLocalResidue p (f k)) ∧
+        (∀ k < m, ramseyLocalResidue p (f j) + e ≤ ramseyLocalResidue p (f k) + p) := by
   classical
-  let r := fun k => ramseyResidue p (f k)
+  let r := fun k => ramseyLocalResidue p (f k)
   let S := (Finset.range m).image r
   let xs := S.sort (· ≤ ·)
   have mem_xs (x : ℝ) : x ∈ xs ↔ ∃ k < m, r k = x := by simp [xs, S]
@@ -125,16 +125,16 @@ private theorem exists_gap {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m)
 
 private theorem gap_lower {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m)
     (f : ℕ → ℝ) {a b : ℝ} (ha : 0 ≤ a)
-    (excl : ∀ k < m, ramseyResidue p (f k) ≤ a ∨ b ≤ ramseyResidue p (f k))
-    (wrap : ∀ k < m, b ≤ ramseyResidue p (f k) + p) :
+    (excl : ∀ k < m, ramseyLocalResidue p (f k) ≤ a ∨ b ≤ ramseyLocalResidue p (f k))
+    (wrap : ∀ k < m, b ≤ ramseyLocalResidue p (f k) + p) :
     b - a ≤ family p m f := by
   by_contra! h
   let x := (a+b-family p m f)/2
   obtain ⟨k,hk,z,hl,hu⟩ := (family_le hp hm f _).mp le_rfl x
-  let r := ramseyResidue p (f k)
+  let r := ramseyLocalResidue p (f k)
   let w := ⌊f k / p⌋ + z
   have he : f k + (z : ℝ)*p = r + (w : ℝ)*p := by
-    dsimp [r,w,ramseyResidue]
+    dsimp [r,w,ramseyLocalResidue]
     push_cast
     ring
   rw [he] at hl hu
@@ -156,20 +156,20 @@ private theorem gap_lower {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m)
 
 private theorem lifted_residue {p : ℝ} (hp : 0 < p) (x : ℝ) (z : ℤ)
     (h0 : 0 ≤ x - (z : ℝ)*p) (hp' : x - (z : ℝ)*p < p) :
-    ramseyResidue p x = x - (z : ℝ)*p := by
+    ramseyLocalResidue p x = x - (z : ℝ)*p := by
   have hz : ⌊x/p⌋ = z := Int.floor_eq_iff.mpr
     ⟨(le_div_iff₀ hp).mpr (by linarith only [h0]), (div_lt_iff₀ hp).mpr (by linarith only [hp'])⟩
-  unfold ramseyResidue
+  unfold ramseyLocalResidue
   rw [hz]
 
 theorem at_max_collision {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 2 ≤ m) (u b : ℝ)
-    (hmax : ∀ c : ℝ, ramseyCircleGap p m u c ≤ ramseyCircleGap p m u b) :
+    (hmax : ∀ c : ℝ, ramseyLocalCircleGap p m u c ≤ ramseyLocalCircleGap p m u b) :
     ∃ i < m, ∃ j < m, i < j ∧
-      ramseyResidue p (phase u b i) = ramseyResidue p (phase u b j) := by
+      ramseyLocalResidue p (phase u b i) = ramseyLocalResidue p (phase u b j) := by
   by_contra! hn
   have hm0 : 0 < m := by omega
   have distinct (i : ℕ) (hi : i < m) (j : ℕ) (hj : j < m)
-      (he : ramseyResidue p (phase u b i) = ramseyResidue p (phase u b j)) : i = j := by
+      (he : ramseyLocalResidue p (phase u b i) = ramseyLocalResidue p (phase u b j)) : i = j := by
     rcases lt_trichotomy i j with h | h | h
     · exact (hn i hi j hj h he).elim
     · exact h
@@ -177,17 +177,17 @@ theorem at_max_collision {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 2 ≤ m) (u b : 
   obtain ⟨i, hi, j, hj, hij, e, he, hgap, hexcl, hwrap⟩ :=
     exists_gap hp hm0 (phase u b) distinct hm
   let r := fun (k : ℕ) (c : ℝ) => phase u c k - (⌊phase u b k / p⌋ : ℝ) * p
-  have at_b (k : ℕ) : r k b = ramseyResidue p (phase u b k) := rfl
+  have at_b (k : ℕ) : r k b = ramseyLocalResidue p (phase u b k) := rfl
   have zero (c : ℝ) : r 0 c = 0 := by simp [r, phase]
   have cts (k : ℕ) : Continuous (r k) := by
     dsimp [r, phase]
     fun_prop
-  have ev_res : ∀ᶠ c in 𝓝 b, ∀ k ∈ Finset.range m, r k c = ramseyResidue p (phase u c k) := by
+  have ev_res : ∀ᶠ c in 𝓝 b, ∀ k ∈ Finset.range m, r k c = ramseyLocalResidue p (phase u c k) := by
     rw [Finset.eventually_all]
     intro k hk
     by_cases hz : k = 0
     · subst k
-      exact Eventually.of_forall (fun c => by simp [zero, phase, ramseyResidue])
+      exact Eventually.of_forall (fun c => by simp [zero, phase, ramseyLocalResidue])
     · have h := residue_bounds hp (phase u b k)
       have hr : 0 < r k b := by
         apply lt_of_le_of_ne

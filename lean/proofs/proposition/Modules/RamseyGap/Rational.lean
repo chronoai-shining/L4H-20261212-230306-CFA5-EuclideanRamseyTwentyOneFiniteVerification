@@ -1,4 +1,5 @@
 import RamseyGap.Collision
+import Mathlib.Tactic.LinearCombination
 
 namespace RamseyGap
 
@@ -27,10 +28,10 @@ private theorem rational_fold (xs : List ℝ) (a : ℝ)
     · rwa [max_eq_left hxa]
 
 private theorem rational_gap (p m : ℕ) (u b : ℚ) :
-    ∃ q : ℚ, (q : ℝ) = ramseyCircleGap p m u b := by
+    ∃ q : ℚ, (q : ℝ) = ramseyLocalCircleGap p m u b := by
   classical
   rw [gap_eq]
-  let r k := ramseyResidue (p : ℝ) (phase (u : ℝ) (b : ℝ) k)
+  let r k := ramseyLocalResidue (p : ℝ) (phase (u : ℝ) (b : ℝ) k)
   let xs := ((Finset.range m).image r).sort (· ≤ ·)
   have hr (k : ℕ) : ∃ q : ℚ, (q : ℝ) = r k := by
     let z := ⌊phase (u : ℝ) (b : ℝ) k / (p : ℝ)⌋
@@ -63,23 +64,23 @@ private theorem rational_gap (p m : ℕ) (u b : ℚ) :
   · exact rational_sub (rational_add ⟨p, Rat.cast_natCast p⟩ head) tail
 
 theorem rational_max (p m : ℕ) (hp : 2 ≤ p) (hm : 2 ≤ m) (u : ℚ) :
-    (∃ g : ℚ, (g : ℝ) = ramseyMaxGap p m u) ∧
-      ∃ i j k : ℕ, i < j ∧ j < m ∧ k < j-i ∧ ramseyMaxGap p m u =
-        ramseyCircleGap p m u ((p : ℝ)*k/(j-i : ℕ) - (u : ℝ)*(i+j : ℕ)) := by
+    (∃ g : ℚ, (g : ℝ) = ramseyLocalMaxGap p m u) ∧
+      ∃ i j k : ℕ, i < j ∧ j < m ∧ k < j-i ∧ ramseyLocalMaxGap p m u =
+        ramseyLocalCircleGap p m u ((p : ℝ)*k/(j-i : ℕ) - (u : ℝ)*(i+j : ℕ)) := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast (show 0 < p by omega)
   have hm' : 0 < m := by omega
   obtain ⟨b, hb⟩ := exists_max hp' hm' (u : ℝ)
-  have hmax (c : ℝ) : ramseyCircleGap p m u c ≤ ramseyCircleGap p m u b := by
+  have hmax (c : ℝ) : ramseyLocalCircleGap p m u c ≤ ramseyLocalCircleGap p m u b := by
     rw [← hb]
     apply le_csSup _ (Set.mem_range_self c)
-    refine ⟨ramseyCircleGap p m u 0 + (2 * (m : ℝ)) * p, ?_⟩
+    refine ⟨ramseyLocalCircleGap p m u 0 + (2 * (m : ℝ)) * p, ?_⟩
     rintro _ ⟨x, rfl⟩
     have per := periodic_gap hp' hm' (u : ℝ)
-    have hr : ramseyCircleGap p m u (ramseyResidue (p : ℝ) x) = ramseyCircleGap p m u x :=
+    have hr : ramseyLocalCircleGap p m u (ramseyLocalResidue (p : ℝ) x) = ramseyLocalCircleGap p m u x :=
       per.sub_int_mul_eq ⌊x / (p : ℝ)⌋
     rw [← hr]
     have hx := residue_bounds hp' x
-    apply (upper_change hp' hm' (u : ℝ) 0 (ramseyResidue (p : ℝ) x)).trans
+    apply (upper_change hp' hm' (u : ℝ) 0 (ramseyLocalResidue (p : ℝ) x)).trans
     rw [zero_sub, abs_neg, abs_of_nonneg hx.1]
     exact add_le_add_right (mul_le_mul_of_nonneg_left hx.2.le (by positivity)) _
   obtain ⟨i, hi, j, hj, hij, hc⟩ := at_max_collision hp' hm (u : ℝ) b hmax
@@ -88,7 +89,7 @@ theorem rational_max (p m : ℕ) (hp : 2 ≤ p) (hm : 2 ≤ m) (u : ℚ) :
   have hd' : (d : ℝ) = (j : ℝ)-i := by simp [d, Nat.cast_sub hij.le]
   let z : ℤ := ⌊phase (u : ℝ) b i / (p : ℝ)⌋ - ⌊phase (u : ℝ) b j / (p : ℝ)⌋
   have hcross : (d : ℝ)*(b+(u : ℝ)*(i+j : ℕ)) = (p : ℝ)*(z : ℝ) := by
-    unfold ramseyResidue at hc
+    unfold ramseyLocalResidue at hc
     rw [hd']
     dsimp [phase, z] at *
     push_cast
@@ -117,7 +118,7 @@ theorem rational_max (p m : ℕ) (hp : 2 ≤ p) (hm : 2 ≤ m) (u : ℚ) :
     rw [hb']
     field_simp
     linear_combination -(p : ℝ) * hz
-  have hbeta : ramseyCircleGap p m u a = ramseyCircleGap p m u b := by
+  have hbeta : ramseyLocalCircleGap p m u a = ramseyLocalCircleGap p m u b := by
     rw [← ha]
     exact (periodic_gap hp' hm' (u : ℝ)).sub_int_mul_eq (z / (d : ℤ))
   refine ⟨?_, i, j, k, hij, hj, hk, hb.trans hbeta.symm⟩

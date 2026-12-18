@@ -3,7 +3,7 @@ import NormalizedScreen
 
 theorem ramseyRejectByWitness_sound (row : RamseyRejectWitness)
     (good : ramseyRejectByWitness row = true) :
-    ((((row.1-1)/4 : ℕ) : ℝ)) < ramseyMaxGap row.1 21 ((row.2.1 : ℝ)/10) := by
+    ((((row.1-1)/4 : ℕ) : ℝ)) < ramseyLocalMaxGap row.1 21 ((row.2.1 : ℝ)/10) := by
   obtain ⟨p, sample, i, j, k⟩ := row
   have checked := of_decide_eq_true good
   obtain ⟨pp, ij, ltGap⟩ := checked
@@ -22,5 +22,5 @@ theorem ramseyRejectByWitness_sound (row : RamseyRejectWitness)
 
 theorem ramseyRejectWitnessBatch_sound (rows : List RamseyRejectWitness)
     (good : rows.all ramseyRejectByWitness = true) (row : RamseyRejectWitness) (mem : row ∈ rows) :
-    ((((row.1-1)/4 : ℕ) : ℝ)) < ramseyMaxGap row.1 21 ((row.2.1 : ℝ)/10) :=
+    ((((row.1-1)/4 : ℕ) : ℝ)) < ramseyLocalMaxGap row.1 21 ((row.2.1 : ℝ)/10) :=
   ramseyRejectByWitness_sound row (List.all_eq_true.mp good row mem)

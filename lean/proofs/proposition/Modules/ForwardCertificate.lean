@@ -71,15 +71,15 @@ def ramseyCheckForward (p m sample limit anchor : ℕ) (tokens : List (ℕ × �
 
 theorem ramseyCheckForward_sound (p m sample limit : ℕ) (hp : 0 < p) (hm : 0 < m)
     (rows : ∀ anchor < m, ∃ tokens, ramseyCheckForward p m sample limit anchor tokens = true) :
-    ramseyMaxGap p m ((sample : ℝ)/10) ≤ (limit : ℝ)/10 := by
+    ramseyLocalMaxGap p m ((sample : ℝ)/10) ≤ (limit : ℝ)/10 := by
   have hp' : (0:ℝ) < p := by exact_mod_cast hp
   apply csSup_le (Set.range_nonempty _)
   rintro _ ⟨b,rfl⟩
   let u := (sample : ℝ)/10
-  let β := ramseyResidue (p : ℝ) b
-  have reroute : ramseyCircleGap p m u β = ramseyCircleGap p m u b :=
+  let β := ramseyLocalResidue (p : ℝ) b
+  have reroute : ramseyLocalCircleGap p m u β = ramseyLocalCircleGap p m u b :=
     (RamseyGap.periodic_gap hp' hm u).sub_int_mul_eq ⌊b/(p : ℝ)⌋
-  change ramseyCircleGap p m u b ≤ (limit : ℝ)/10
+  change ramseyLocalCircleGap p m u b ≤ (limit : ℝ)/10
   rw [← reroute, RamseyGap.gap_eq]
   apply ramseyFamily_le_of_forward hp' hm
   intro a ha

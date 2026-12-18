@@ -2,9 +2,9 @@ import ForwardCertificate
 
 theorem ramseyRationalCovered_mono (a b p s : ℕ) (pPositive : 0 < p)
     {lo hi lower upper : ℝ} (hLower : lower ≤ lo) (hUpper : hi ≤ upper)
-    (covers : ramseyRationalCovered a b p s lo hi) :
-    ramseyRationalCovered a b p s lower upper := by
-  unfold ramseyRationalCovered at covers ⊢
+    (covers : ramseyLocalRationalCovered a b p s lo hi) :
+    ramseyLocalRationalCovered a b p s lower upper := by
+  unfold ramseyLocalRationalCovered at covers ⊢
   dsimp at covers ⊢
   have pReal : (0 : ℝ) < (p : ℝ) := by exact_mod_cast pPositive
   have pHalf : (0 : ℝ) ≤ (p : ℝ)/2 := by positivity
@@ -17,21 +17,21 @@ theorem ramseyRationalCovered_mono (a b p s : ℕ) (pPositive : 0 < p)
   exact lhs.trans (covers.trans rhs)
 
 theorem ramseyCoverage_at_sample_center (a b p sample : ℕ) (pPositive : 0 < p)
-    (accepts : ramseyMaxGap p 21 ((sample : ℝ)/10) ≤ (((p-1)/4 : ℕ) : ℝ))
-    (covers : ramseyRationalCovered a b p ((p-1)/4) ((sample : ℝ)/10) ((sample : ℝ)/10)) :
-    ramseyRationalCovered a b p ((p-1)/4)
-        ((sample : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((sample : ℝ)/10))/100)
-        ((sample : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((sample : ℝ)/10))/100) := by
+    (accepts : ramseyLocalMaxGap p 21 ((sample : ℝ)/10) ≤ (((p-1)/4 : ℕ) : ℝ))
+    (covers : ramseyLocalRationalCovered a b p ((p-1)/4) ((sample : ℝ)/10) ((sample : ℝ)/10)) :
+    ramseyLocalRationalCovered a b p ((p-1)/4)
+        ((sample : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((sample : ℝ)/10))/100)
+        ((sample : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((sample : ℝ)/10))/100) := by
   apply ramseyRationalCovered_mono a b p _ pPositive _ _ covers
   · linarith only [accepts]
   · linarith only [accepts]
 
 theorem ramseyCoverage_outer_of_gap_lower (a b p sample : ℕ) (pPositive : 0 < p)
-    (lower : ℝ) (gap : lower ≤ ramseyMaxGap p 21 ((sample : ℝ)/10))
-    (covers : ramseyRationalCovered a b p ((p-1)/4)
-        ((sample : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((sample : ℝ)/10))/100)
-        ((sample : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((sample : ℝ)/10))/100)) :
-    ramseyRationalCovered a b p ((p-1)/4)
+    (lower : ℝ) (gap : lower ≤ ramseyLocalMaxGap p 21 ((sample : ℝ)/10))
+    (covers : ramseyLocalRationalCovered a b p ((p-1)/4)
+        ((sample : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((sample : ℝ)/10))/100)
+        ((sample : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((sample : ℝ)/10))/100)) :
+    ramseyLocalRationalCovered a b p ((p-1)/4)
         ((sample : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - lower)/100)
         ((sample : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - lower)/100) := by
   apply ramseyRationalCovered_mono a b p _ pPositive _ _ covers

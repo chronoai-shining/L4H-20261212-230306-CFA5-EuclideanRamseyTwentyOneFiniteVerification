@@ -5,11 +5,11 @@ def ramseySampleKey (p i : ℕ) : ℚ := (min i (5*p-i) : ℕ)/(10*(p : ℚ))
 def ramseySampleBound (p : ℕ) : ℚ := (((p-1)/4 : ℕ) : ℚ)/p
 
 def ramseySampleAccepted (p i : ℕ) : Prop :=
-  ramseyMaxGap p 21 ((i : ℝ)/10) ≤ (((p-1)/4 : ℕ) : ℝ)
+  ramseyLocalMaxGap p 21 ((i : ℝ)/10) ≤ (((p-1)/4 : ℕ) : ℝ)
 
 theorem ramseySampleAccepted_iff {p i : ℕ} (pp : 0 < p) (ir : i ≤ 5*p) :
     ramseySampleAccepted p i ↔
-      ramseyMaxGap 1 21 (ramseySampleKey p i : ℝ) ≤ (ramseySampleBound p : ℝ) := by
+      ramseyLocalMaxGap 1 21 (ramseySampleKey p i : ℝ) ≤ (ramseySampleBound p : ℝ) := by
   unfold ramseySampleAccepted ramseySampleKey ramseySampleBound
   push_cast
   simpa only [Nat.cast_min] using ramseyMaxGap_sample_key_le p 21 i ((p-1)/4) pp (by decide) ir

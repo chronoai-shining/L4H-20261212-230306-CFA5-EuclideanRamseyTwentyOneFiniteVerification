@@ -14,7 +14,7 @@ noncomputable def ramseyScreenImage (input : Sigma fun _ : ℕ => ℕ) :
   let p := input.1
   let s := (p-1)/4
   let u := (input.2 : ℝ)/10
-  let radius := ((s : ℝ)-ramseyMaxGap p 21 u)/100
+  let radius := ((s : ℝ)-ramseyLocalMaxGap p 21 u)/100
   (p,s,u-radius,u+radius)
 
 theorem ramseyScreenImage_injective : Function.Injective ramseyScreenImage := by
@@ -28,7 +28,7 @@ theorem ramseyScreenImage_injective : Function.Injective ramseyScreenImage := by
 theorem ramseyScreenIntervals_eq (mask : ℕ → ℕ)
     (screen : ∀ p i : ℕ, 9 ≤ p → p ≤ 65 → i < 5*p →
       (ramseySampleAccepted p i ↔ ramseyScreenMaskBit (mask p) i = true)) :
-    ramseyTwentyOneScreenIntervals =
+    ramseyLocalTwentyOneScreenIntervals =
       (ramseyAllSamples.filter (fun input => ramseyScreenMaskBit (mask input.1) input.2 = true)).image
         ramseyScreenImage := by
   classical

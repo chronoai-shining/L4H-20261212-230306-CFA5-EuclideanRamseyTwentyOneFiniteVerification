@@ -49,7 +49,7 @@ def ramseySampleIntegerCheck (p m sample : ℕ) (num : ℤ) (den : ℕ) : Bool :
 theorem ramseySampleIntegerCheck_sound (p m sample : ℕ) (hp : 2 ≤ p) (hm : 2 ≤ m)
     (num : ℤ) (den : ℕ) (denPos : 0 < den)
     (check : ramseySampleIntegerCheck p m sample num den = true) :
-    ramseyMaxGap p m ((sample : ℚ)/10 : ℚ) ≤ (((num : ℚ)/den : ℚ) : ℝ) := by
+    ramseyLocalMaxGap p m ((sample : ℚ)/10 : ℚ) ≤ (((num : ℚ)/den : ℚ) : ℝ) := by
   apply (ramseyMaxGap_le_iff_rat p m hp hm _ _).mpr
   intro i j k hij hj hk
   have okay := List.all_eq_true.mp check (i,j,k)

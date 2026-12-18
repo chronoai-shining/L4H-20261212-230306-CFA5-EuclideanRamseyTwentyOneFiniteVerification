@@ -2,7 +2,7 @@ import RationalMaxGap
 
 private theorem ramseyShiftedQuadraticGap {p : ℝ} (hp : 0 < p) {m : ℕ}
     (hm : 0 < m) (u b : ℝ) :
-    ramseyCircleGap p m (u + p / 2) b = ramseyCircleGap p m u (b + p / 2) := by
+    ramseyLocalCircleGap p m (u + p / 2) b = ramseyLocalCircleGap p m u (b + p / 2) := by
   rw [RamseyGap.gap_eq, RamseyGap.gap_eq]
   apply RamseyGap.family_congr hp hm
   intro k _
@@ -16,8 +16,8 @@ private theorem ramseyShiftedQuadraticGap {p : ℝ} (hp : 0 < p) {m : ℕ}
 
 theorem ramseyMaxGap_halfPeriod {p : ℝ} (hp : 0 < p) {m : ℕ}
     (hm : 0 < m) (u : ℝ) :
-    ramseyMaxGap p m (u + p / 2) = ramseyMaxGap p m u := by
-  unfold ramseyMaxGap
+    ramseyLocalMaxGap p m (u + p / 2) = ramseyLocalMaxGap p m u := by
+  unfold ramseyLocalMaxGap
   congr 1
   ext x
   constructor
@@ -25,7 +25,7 @@ theorem ramseyMaxGap_halfPeriod {p : ℝ} (hp : 0 < p) {m : ℕ}
     exact ⟨b + p / 2, (ramseyShiftedQuadraticGap hp hm u b).symm⟩
   · rintro ⟨b, rfl⟩
     refine ⟨b - p / 2, ?_⟩
-    change ramseyCircleGap p m (u + p / 2) (b - p / 2) = ramseyCircleGap p m u b
+    change ramseyLocalCircleGap p m (u + p / 2) (b - p / 2) = ramseyLocalCircleGap p m u b
     rw [ramseyShiftedQuadraticGap hp hm, sub_add_cancel]
 
 private theorem ramseyReflectedFamilyUpper {p : ℝ} (hp : 0 < p) {m : ℕ}
@@ -39,7 +39,7 @@ private theorem ramseyReflectedFamilyUpper {p : ℝ} (hp : 0 < p) {m : ℕ}
 
 private theorem ramseyReflectedGap {p : ℝ} (hp : 0 < p) {m : ℕ}
     (hm : 0 < m) (u b : ℝ) :
-    ramseyCircleGap p m (-u) (-b) = ramseyCircleGap p m u b := by
+    ramseyLocalCircleGap p m (-u) (-b) = ramseyLocalCircleGap p m u b := by
   rw [RamseyGap.gap_eq, RamseyGap.gap_eq]
   have opposite : RamseyGap.phase (-u) (-b) = fun k => -RamseyGap.phase u b k := by
     funext k
@@ -51,15 +51,15 @@ private theorem ramseyReflectedGap {p : ℝ} (hp : 0 < p) {m : ℕ}
 
 theorem ramseyMaxGap_reflection {p : ℝ} (hp : 0 < p) {m : ℕ}
     (hm : 0 < m) (u : ℝ) :
-    ramseyMaxGap p m (p / 2 - u) = ramseyMaxGap p m u := by
+    ramseyLocalMaxGap p m (p / 2 - u) = ramseyLocalMaxGap p m u := by
   rw [show p / 2 - u = -u + p / 2 by ring, ramseyMaxGap_halfPeriod hp hm]
-  unfold ramseyMaxGap
+  unfold ramseyLocalMaxGap
   congr 1
   ext x
   constructor
   · rintro ⟨b, rfl⟩
     refine ⟨-b, ?_⟩
-    change ramseyCircleGap p m u (-b) = ramseyCircleGap p m (-u) b
+    change ramseyLocalCircleGap p m u (-b) = ramseyLocalCircleGap p m (-u) b
     rw [← ramseyReflectedGap hp hm u (-b), neg_neg]
   · rintro ⟨b, rfl⟩
     exact ⟨-b, ramseyReflectedGap hp hm u b⟩

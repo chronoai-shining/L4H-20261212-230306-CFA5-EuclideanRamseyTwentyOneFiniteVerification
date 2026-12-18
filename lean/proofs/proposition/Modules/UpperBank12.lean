@@ -18,7 +18,7 @@ import Upper54_86
 import Upper59_94
 
 theorem ramseyUpper_44_65 :
-    ramseyMaxGap 44 21 ((65 : ℝ)/10) ≤ 10 := by
+    ramseyLocalMaxGap 44 21 ((65 : ℝ)/10) ≤ 10 := by
   apply (ramseyCheckForward_sound 44 21 65 100 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -46,7 +46,7 @@ theorem ramseyUpper_44_65 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_44_65_20⟩
 
 theorem ramseyUpper_23_34 :
-    ramseyMaxGap 23 21 ((34 : ℝ)/10) ≤ 5 := by
+    ramseyLocalMaxGap 23 21 ((34 : ℝ)/10) ≤ 5 := by
   apply (ramseyCheckForward_sound 23 21 34 50 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -74,7 +74,7 @@ theorem ramseyUpper_23_34 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_23_34_20⟩
 
 theorem ramseyUpper_48_71 :
-    ramseyMaxGap 48 21 ((71 : ℝ)/10) ≤ 11 := by
+    ramseyLocalMaxGap 48 21 ((71 : ℝ)/10) ≤ 11 := by
   apply (ramseyCheckForward_sound 48 21 71 110 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -102,7 +102,7 @@ theorem ramseyUpper_48_71 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_48_71_20⟩
 
 theorem ramseyUpper_25_37 :
-    ramseyMaxGap 25 21 ((37 : ℝ)/10) ≤ 6 := by
+    ramseyLocalMaxGap 25 21 ((37 : ℝ)/10) ≤ 6 := by
   apply (ramseyCheckForward_sound 25 21 37 60 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -130,7 +130,7 @@ theorem ramseyUpper_25_37 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_25_37_20⟩
 
 theorem ramseyUpper_52_77 :
-    ramseyMaxGap 52 21 ((77 : ℝ)/10) ≤ 12 := by
+    ramseyLocalMaxGap 52 21 ((77 : ℝ)/10) ≤ 12 := by
   apply (ramseyCheckForward_sound 52 21 77 120 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -158,7 +158,7 @@ theorem ramseyUpper_52_77 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_52_77_20⟩
 
 theorem ramseyUpper_27_40 :
-    ramseyMaxGap 27 21 ((40 : ℝ)/10) ≤ 6 := by
+    ramseyLocalMaxGap 27 21 ((40 : ℝ)/10) ≤ 6 := by
   apply (ramseyCheckForward_sound 27 21 40 60 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -186,7 +186,7 @@ theorem ramseyUpper_27_40 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_27_40_20⟩
 
 theorem ramseyUpper_56_83 :
-    ramseyMaxGap 56 21 ((83 : ℝ)/10) ≤ 13 := by
+    ramseyLocalMaxGap 56 21 ((83 : ℝ)/10) ≤ 13 := by
   apply (ramseyCheckForward_sound 56 21 83 130 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -214,7 +214,7 @@ theorem ramseyUpper_56_83 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_56_83_20⟩
 
 theorem ramseyUpper_29_43 :
-    ramseyMaxGap 29 21 ((43 : ℝ)/10) ≤ 7 := by
+    ramseyLocalMaxGap 29 21 ((43 : ℝ)/10) ≤ 7 := by
   apply (ramseyCheckForward_sound 29 21 43 70 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -242,7 +242,7 @@ theorem ramseyUpper_29_43 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_29_43_20⟩
 
 theorem ramseyUpper_60_89 :
-    ramseyMaxGap 60 21 ((89 : ℝ)/10) ≤ 14 := by
+    ramseyLocalMaxGap 60 21 ((89 : ℝ)/10) ≤ 14 := by
   apply (ramseyCheckForward_sound 60 21 89 140 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -270,7 +270,7 @@ theorem ramseyUpper_60_89 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_60_89_20⟩
 
 theorem ramseyUpper_62_92 :
-    ramseyMaxGap 62 21 ((92 : ℝ)/10) ≤ 15 := by
+    ramseyLocalMaxGap 62 21 ((92 : ℝ)/10) ≤ 15 := by
   apply (ramseyCheckForward_sound 62 21 92 150 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -298,7 +298,7 @@ theorem ramseyUpper_62_92 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_62_92_20⟩
 
 theorem ramseyUpper_64_95 :
-    ramseyMaxGap 64 21 ((95 : ℝ)/10) ≤ 15 := by
+    ramseyLocalMaxGap 64 21 ((95 : ℝ)/10) ≤ 15 := by
   apply (ramseyCheckForward_sound 64 21 95 150 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -326,7 +326,7 @@ theorem ramseyUpper_64_95 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_64_95_20⟩
 
 theorem ramseyUpper_33_49 :
-    ramseyMaxGap 33 21 ((49 : ℝ)/10) ≤ 8 := by
+    ramseyLocalMaxGap 33 21 ((49 : ℝ)/10) ≤ 8 := by
   apply (ramseyCheckForward_sound 33 21 49 80 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -354,7 +354,7 @@ theorem ramseyUpper_33_49 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_33_49_20⟩
 
 theorem ramseyUpper_37_55 :
-    ramseyMaxGap 37 21 ((55 : ℝ)/10) ≤ 9 := by
+    ramseyLocalMaxGap 37 21 ((55 : ℝ)/10) ≤ 9 := by
   apply (ramseyCheckForward_sound 37 21 55 90 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -382,7 +382,7 @@ theorem ramseyUpper_37_55 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_37_55_20⟩
 
 theorem ramseyUpper_49_78 :
-    ramseyMaxGap 49 21 ((78 : ℝ)/10) ≤ 12 := by
+    ramseyLocalMaxGap 49 21 ((78 : ℝ)/10) ≤ 12 := by
   apply (ramseyCheckForward_sound 49 21 78 120 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -410,7 +410,7 @@ theorem ramseyUpper_49_78 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_49_78_20⟩
 
 theorem ramseyUpper_54_86 :
-    ramseyMaxGap 54 21 ((86 : ℝ)/10) ≤ 13 := by
+    ramseyLocalMaxGap 54 21 ((86 : ℝ)/10) ≤ 13 := by
   apply (ramseyCheckForward_sound 54 21 86 130 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex
@@ -438,7 +438,7 @@ theorem ramseyUpper_54_86 :
   · exact ⟨_, ramseyCheckForwardCross_sound _ _ _ _ _ _ ramseyFastCheck_54_86_20⟩
 
 theorem ramseyUpper_59_94 :
-    ramseyMaxGap 59 21 ((94 : ℝ)/10) ≤ 14 := by
+    ramseyLocalMaxGap 59 21 ((94 : ℝ)/10) ≤ 14 := by
   apply (ramseyCheckForward_sound 59 21 94 140 (by decide) (by decide) ?_).trans
     (by norm_num)
   intro index hIndex

@@ -1,4 +1,4 @@
-import Target
+import RamseyLocalModel
 
 open scoped BigOperators
 
@@ -11,8 +11,8 @@ def ramseyCircleGapRat (p : ℚ) (m : ℕ) (u beta : ℚ) : ℚ :=
   (adjacent ++ [p + points.headD 0 - points.getLastD 0]).foldl max 0
 
 theorem ramseyResidueRat_real (p x : ℚ) :
-    (ramseyResidueRat p x : ℝ) = ramseyResidue p x := by
-  unfold ramseyResidueRat ramseyResidue
+    (ramseyResidueRat p x : ℝ) = ramseyLocalResidue p x := by
+  unfold ramseyResidueRat ramseyLocalResidue
   push_cast
   rw [← Rat.cast_div, Rat.floor_cast]
 
@@ -27,10 +27,10 @@ private theorem ramseyFoldMax_cast (xs : List ℚ) (head : ℚ) :
     exact Rat.cast_max _ _
 
 theorem ramseyCircleGapRat_real (p : ℚ) (m : ℕ) (u beta : ℚ) :
-    ((ramseyCircleGapRat p m u beta : ℚ) : ℝ) = ramseyCircleGap p m u beta := by
+    ((ramseyCircleGapRat p m u beta : ℚ) : ℝ) = ramseyLocalCircleGap p m u beta := by
   classical
   let ratPhase (k : ℕ) := ramseyResidueRat p (-u * (k : ℚ)^2 - beta*k)
-  let realPhase (k : ℕ) := ramseyResidue (p : ℝ) (-(u : ℝ) * (k : ℝ)^2 - (beta : ℝ)*k)
+  let realPhase (k : ℕ) := ramseyLocalResidue (p : ℝ) (-(u : ℝ) * (k : ℝ)^2 - (beta : ℝ)*k)
   have phaseCast (k : ℕ) : (ratPhase k : ℝ) = realPhase k := by
     dsimp [ratPhase, realPhase]
     rw [ramseyResidueRat_real]
@@ -55,7 +55,7 @@ theorem ramseyCircleGapRat_real (p : ℚ) (m : ℕ) (u beta : ℚ) :
   have finsetCast : ((Finset.range m >>= fun k => pure (k : ℝ)) : Finset ℝ) =
       (Finset.range m).image (fun k : ℕ => (k : ℝ)) := by
     rw [bind_pure_comp, Finset.fmap_def]
-  simp only [ramseyCircleGapRat, ramseyCircleGap, finsetCast, Finset.image_image,
+  simp only [ramseyCircleGapRat, ramseyLocalCircleGap, finsetCast, Finset.image_image,
     Function.comp_def]
   change (((((xs.zip xs.tail).map fun e => e.2-e.1) ++
     [p + xs.headD 0 - xs.getLastD 0]).foldl max 0 : ℚ) : ℝ) =

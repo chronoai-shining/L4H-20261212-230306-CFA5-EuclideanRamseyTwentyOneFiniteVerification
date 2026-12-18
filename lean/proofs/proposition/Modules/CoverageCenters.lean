@@ -28,11 +28,11 @@ theorem ramseyCenters_cover_numerator (a : ℕ) (ha : a ∈ Finset.Icc 1 32) :
   obtain ⟨lo, hi⟩ := Finset.mem_Icc.mp ha
   interval_cases a <;> decide +kernel
 
-theorem ramseyCenters_cover {a b : ℕ} (member : (a,b) ∈ ramseyTwentyOneRemainingPairs)
+theorem ramseyCenters_cover {a b : ℕ} (member : (a,b) ∈ ramseyLocalTwentyOneRemainingPairs)
     (ordinary : (a,b) ∉ ramseyCoverageExceptions) :
-    ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyTwentyOneScreenIntervals ∧ ramseyRationalCovered a b p s lo hi := by
+    ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyLocalTwentyOneScreenIntervals ∧ ramseyLocalRationalCovered a b p s lo hi := by
   classical
-  simp only [ramseyTwentyOneRemainingPairs, Finset.mem_filter, Finset.mem_product,
+  simp only [ramseyLocalTwentyOneRemainingPairs, Finset.mem_filter, Finset.mem_product,
     Finset.mem_Icc] at member
   have al : a ∈ Finset.Icc 1 32 := Finset.mem_Icc.mpr member.1.1
   have bl : 0 < b := member.1.2.1
@@ -47,7 +47,7 @@ theorem ramseyCenters_cover {a b : ℕ} (member : (a,b) ∈ ramseyTwentyOneRemai
     ramseyScreenMaskBit (ramseyGlobalMask p) i) = true at eligible
   obtain ⟨bounds, mask⟩ := Bool.and_eq_true_iff.mp eligible
   have centerBounds : 9 ≤ p ∧ p ≤ 65 ∧ i < 5*p := of_decide_eq_true bounds
-  have hitCenter : ramseyRationalCovered a b p ((p-1)/4) ((i : ℝ)/10) ((i : ℝ)/10) := by
+  have hitCenter : ramseyLocalRationalCovered a b p ((p-1)/4) ((i : ℝ)/10) ((i : ℝ)/10) := by
     have rational : ramseyHitRat a b p ((p-1)/4) ((i : ℚ)/10) ((i : ℚ)/10) :=
       of_decide_eq_true hit
     have real := (ramseyHitRat_iff_real _ _ _ _ _ _).mp rational

@@ -14,8 +14,8 @@ def ramseyHitRow (a b : ℕ) (d : RamseyIntervalDatum) : Bool :=
   decide (ramseyHitRat a b d.1 d.2.1 d.2.2.1 d.2.2.2)
 
 theorem ramseyHitRat_iff_real (a b p s : ℕ) (lo hi : ℚ) :
-    ramseyHitRat a b p s lo hi ↔ ramseyRationalCovered a b p s lo hi := by
-  unfold ramseyHitRat ramseyRationalCovered
+    ramseyHitRat a b p s lo hi ↔ ramseyLocalRationalCovered a b p s lo hi := by
+  unfold ramseyHitRat ramseyLocalRationalCovered
   dsimp
   rw [← Rat.ceil_cast (α := ℝ) (((b : ℚ)*lo-(a : ℚ)*((p : ℚ)/2-(s : ℚ)))/((p : ℚ)/2)),
     ← Rat.floor_cast (α := ℝ) (((b : ℚ)*hi-(a : ℚ)*s)/((p : ℚ)/2))]
@@ -33,8 +33,8 @@ theorem ramseyCoverageExceptionList_mem {q : ℕ × ℕ} :
   simp [ramseyCoverageExceptions, ramseyCoverageExceptionList]
 
 theorem ramseyCoverageException_mem {a b : ℕ} (exception : (a,b) ∈ ramseyCoverageExceptions) :
-    (a,b) ∈ ramseyTwentyOneRemainingPairs := by
+    (a,b) ∈ ramseyLocalTwentyOneRemainingPairs := by
   simp only [ramseyCoverageExceptions, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at exception
   rcases exception with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ |
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
-    norm_num [ramseyTwentyOneRemainingPairs, Finset.mem_Icc, Nat.Coprime]
+    norm_num [ramseyLocalTwentyOneRemainingPairs, Finset.mem_Icc, Nat.Coprime]

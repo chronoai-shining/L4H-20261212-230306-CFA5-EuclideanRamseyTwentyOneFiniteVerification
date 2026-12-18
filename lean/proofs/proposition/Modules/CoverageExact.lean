@@ -70,7 +70,7 @@ theorem ramseyAllOuterChecked (p : ℕ) (lo : 9 ≤ p) (hi : p ≤ 65) :
   · exact ramseyOuterChecked65
 
 theorem ramseyScreen_misses_exception {a b : ℕ} (exception : (a,b) ∈ ramseyCoverageExceptions) :
-    ¬ ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyTwentyOneScreenIntervals ∧ ramseyRationalCovered a b p s lo hi := by
+    ¬ ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyLocalTwentyOneScreenIntervals ∧ ramseyLocalRationalCovered a b p s lo hi := by
   classical
   rintro ⟨period,threshold,left,right,h.member,h.covers⟩
   rw [ramseyGlobalImage, Finset.mem_image] at h.member
@@ -87,9 +87,9 @@ theorem ramseyScreen_misses_exception {a b : ℕ} (exception : (a,b) ∈ ramseyC
 theorem ramseyUncoveredPairs :
     (by
       classical
-      exact ramseyTwentyOneRemainingPairs.filter (fun q =>
-        ¬ ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyTwentyOneScreenIntervals ∧
-          ramseyRationalCovered q.1 q.2 p s lo hi)) = ramseyCoverageExceptions := by
+      exact ramseyLocalTwentyOneRemainingPairs.filter (fun q =>
+        ¬ ∃ p s lo hi, (p,s,lo,hi) ∈ ramseyLocalTwentyOneScreenIntervals ∧
+          ramseyLocalRationalCovered q.1 q.2 p s lo hi)) = ramseyCoverageExceptions := by
   classical
   ext ⟨a,b⟩
   rw [Finset.mem_filter]

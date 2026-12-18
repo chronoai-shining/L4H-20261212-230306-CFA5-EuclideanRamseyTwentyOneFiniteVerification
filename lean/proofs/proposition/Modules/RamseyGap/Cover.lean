@@ -1,4 +1,4 @@
-import Target
+import RamseyLocalModel
 
 namespace RamseyGap
 
@@ -6,10 +6,10 @@ def covers (p : ℝ) (points : Set ℝ) (d : ℝ) : Prop :=
   ∀ x : ℝ, ∃ s ∈ points, ∃ z : ℤ, x ≤ s + z * p ∧ s + z * p ≤ x + d
 
 theorem residue_bounds {p : ℝ} (hp : 0 < p) (x : ℝ) :
-    0 ≤ ramseyResidue p x ∧ ramseyResidue p x < p := by
+    0 ≤ ramseyLocalResidue p x ∧ ramseyLocalResidue p x < p := by
   have h₁ := (le_div_iff₀ hp).mp (Int.floor_le (x / p))
   have h₂ := (div_lt_iff₀ hp).mp (Int.lt_floor_add_one (x / p))
-  unfold ramseyResidue
+  unfold ramseyLocalResidue
   constructor <;> linarith only [h₁, h₂]
 
 private theorem fold_max_le (xs : List ℝ) (x d : ℝ) :
@@ -156,7 +156,7 @@ namespace RamseyGap
 
 noncomputable def family (p : ℝ) (m : ℕ) (f : ℕ → ℝ) : ℝ := by
   classical
-  let xs := ((Finset.range m).image fun k => ramseyResidue p (f k)).sort (· ≤ ·)
+  let xs := ((Finset.range m).image fun k => ramseyLocalResidue p (f k)).sort (· ≤ ·)
   exact ((xs.consecutivePairs.map fun e => e.2 - e.1) ++
     [p + xs.headD 0 - xs.getLastD 0]).foldl max 0
 
@@ -164,9 +164,9 @@ theorem family_le {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m) (f : ℕ → ℝ
     family p m f ≤ d ↔
       ∀ x : ℝ, ∃ k < m, ∃ z : ℤ, x ≤ f k + z * p ∧ f k + z * p ≤ x + d := by
   classical
-  let S := (Finset.range m).image fun k => ramseyResidue p (f k)
+  let S := (Finset.range m).image fun k => ramseyLocalResidue p (f k)
   let xs := S.sort (· ≤ ·)
-  have hxs {y : ℝ} : y ∈ xs ↔ ∃ k < m, ramseyResidue p (f k) = y := by
+  have hxs {y : ℝ} : y ∈ xs ↔ ∃ k < m, ramseyLocalResidue p (f k) = y := by
     simp [xs, S]
   have hs : xs.Pairwise (· ≤ ·) := Finset.pairwise_sort _ _
   have hpos {y : ℝ} (hy : y ∈ xs) : 0 ≤ y ∧ y < p := by
@@ -182,19 +182,19 @@ theorem family_le {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m) (f : ℕ → ℝ
       refine ⟨k, hk, z - ⌊f k / p⌋, ?_, ?_⟩
       all_goals
         push_cast
-        unfold ramseyResidue at h₁ h₂
+        unfold ramseyLocalResidue at h₁ h₂
         linarith only [h₁, h₂]
     · intro H x
       obtain ⟨k, hk, z, h₁, h₂⟩ := H x
-      refine ⟨ramseyResidue p (f k), hxs.mpr ⟨k, hk, rfl⟩, z + ⌊f k / p⌋, ?_, ?_⟩
+      refine ⟨ramseyLocalResidue p (f k), hxs.mpr ⟨k, hk, rfl⟩, z + ⌊f k / p⌋, ?_, ?_⟩
       all_goals
         push_cast
-        unfold ramseyResidue
+        unfold ramseyLocalResidue
         linarith only [h₁, h₂]
   rw [← hcover]
   change ((xs.consecutivePairs.map fun e => e.2 - e.1) ++
     [p + xs.headD 0 - xs.getLastD 0]).foldl max 0 ≤ d ↔ _
-  have h0 : ramseyResidue p (f 0) ∈ xs := hxs.mpr ⟨0, hm, rfl⟩
+  have h0 : ramseyLocalResidue p (f 0) ∈ xs := hxs.mpr ⟨0, hm, rfl⟩
   cases hx : xs with
   | nil => simp [hx] at h0
   | cons a ys =>

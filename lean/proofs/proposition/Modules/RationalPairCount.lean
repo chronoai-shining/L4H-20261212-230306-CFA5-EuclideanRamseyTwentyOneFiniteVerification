@@ -1,4 +1,4 @@
-import Target
+import RamseyLocalModel
 
 open scoped BigOperators
 
@@ -11,8 +11,8 @@ theorem ramseyPairCountByNumerator (a : ℕ) (ha : a ∈ Finset.Icc 1 32) :
   obtain ⟨lo, hi⟩ := Finset.mem_Icc.mp ha
   interval_cases a <;> decide +kernel
 
-theorem ramseyRationalPairCount : ramseyTwentyOneRemainingPairs.card = 5262 := by
-  unfold ramseyTwentyOneRemainingPairs
+theorem ramseyRationalPairCount : ramseyLocalTwentyOneRemainingPairs.card = 5262 := by
+  unfold ramseyLocalTwentyOneRemainingPairs
   rw [Finset.card_filter, Finset.sum_product]
   calc
     _ = ∑ a ∈ Finset.Icc 1 32, ramseyCountPerNumerator a := by

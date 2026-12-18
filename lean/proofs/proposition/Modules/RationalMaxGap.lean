@@ -12,20 +12,20 @@ theorem ramseyCollisionRat_real (p i j k : ℕ) (u : ℚ) :
   rfl
 
 theorem ramseyRealGap_bddAbove {p : ℝ} (hp : 0 < p) {m : ℕ} (hm : 0 < m) (u : ℝ) :
-    BddAbove (Set.range (ramseyCircleGap p m u)) := by
-  refine ⟨ramseyCircleGap p m u 0 + (2 * (m : ℝ)) * p, ?_⟩
+    BddAbove (Set.range (ramseyLocalCircleGap p m u)) := by
+  refine ⟨ramseyLocalCircleGap p m u 0 + (2 * (m : ℝ)) * p, ?_⟩
   rintro _ ⟨x,rfl⟩
   have per := RamseyGap.periodic_gap hp hm u
-  have hr : ramseyCircleGap p m u (ramseyResidue p x) = ramseyCircleGap p m u x :=
+  have hr : ramseyLocalCircleGap p m u (ramseyLocalResidue p x) = ramseyLocalCircleGap p m u x :=
     per.sub_int_mul_eq ⌊x/p⌋
   rw [← hr]
   have hx := RamseyGap.residue_bounds hp x
-  apply (RamseyGap.upper_change hp hm u 0 (ramseyResidue p x)).trans
+  apply (RamseyGap.upper_change hp hm u 0 (ramseyLocalResidue p x)).trans
   rw [zero_sub, abs_neg, abs_of_nonneg hx.1]
   exact add_le_add_right (mul_le_mul_of_nonneg_left hx.2.le (by positivity)) _
 
 theorem ramseyMaxGap_le_iff_rat (p m : ℕ) (hp : 2 ≤ p) (hm : 2 ≤ m) (u bound : ℚ) :
-    ramseyMaxGap p m u ≤ (bound : ℝ) ↔
+    ramseyLocalMaxGap p m u ≤ (bound : ℝ) ↔
       ∀ i j k : ℕ, i < j → j < m → k < j-i →
         ramseyCircleGapRat p m u (ramseyCollisionRat p i j k u) ≤ bound := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast (show 0 < p by omega)

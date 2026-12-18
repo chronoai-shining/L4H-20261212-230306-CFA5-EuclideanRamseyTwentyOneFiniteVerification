@@ -10,7 +10,7 @@ def ramseyOuterGap (p i : ℕ) : ℚ :=
 
 private theorem evaluatedGap_lower (p i : ℕ) (positive : 0 < p) (t : ℤ) :
     ((((ramseyIntegerGapList (10*p) 21 i t : ℤ) : ℚ) / 10 : ℚ) : ℝ) ≤
-      ramseyMaxGap p 21 ((i : ℝ)/10) := by
+      ramseyLocalMaxGap p 21 ((i : ℝ)/10) := by
   have intPositive : 0 < 10*p := by omega
   have realPositive : (0 : ℝ) < p := by exact_mod_cast positive
   rw [ramseyIntegerGapList_eq, ramseyCircleGapInt_scaled (10*p) 21 intPositive _ _ 10 (by norm_num),
@@ -21,7 +21,7 @@ private theorem evaluatedGap_lower (p i : ℕ) (positive : 0 < p) (t : ℤ) :
   exact le_csSup (ramseyRealGap_bddAbove realPositive (by decide) _) (Set.mem_range_self _)
 
 theorem ramseyOuterGap_lower (p i : ℕ) (positive : 0 < p) :
-    (ramseyOuterGap p i : ℝ) ≤ ramseyMaxGap p 21 ((i : ℝ)/10) := by
+    (ramseyOuterGap p i : ℝ) ≤ ramseyLocalMaxGap p 21 ((i : ℝ)/10) := by
   unfold ramseyOuterGap
   rcases le_total (ramseyIntegerGapList (10*p) 21 i (-6834))
       (ramseyIntegerGapList (10*p) 21 i (-7067)) with test | test
@@ -42,9 +42,9 @@ def ramseyOuterScreen (p : ℕ) : Bool :=
 theorem ramseyOuterScreen_sound (p i a b : ℕ) (positive : 0 < p) (sample : i < 5*p)
     (accepts : ramseyScreenMaskBit (ramseyGlobalMask p) i = true)
     (exception : (a,b) ∈ ramseyCoverageExceptions) (checked : ramseyOuterScreen p = true) :
-    ¬ ramseyRationalCovered a b p ((p-1)/4)
-        ((i : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((i : ℝ)/10))/100)
-        ((i : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyMaxGap p 21 ((i : ℝ)/10))/100) := by
+    ¬ ramseyLocalRationalCovered a b p ((p-1)/4)
+        ((i : ℝ)/10 - ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((i : ℝ)/10))/100)
+        ((i : ℝ)/10 + ((((p-1)/4 : ℕ) : ℝ) - ramseyLocalMaxGap p 21 ((i : ℝ)/10))/100) := by
   intro covers
   have inSamples : i ∈ (List.range (5*p)).filter
       (ramseyScreenMaskBit (ramseyGlobalMask p)) :=

@@ -55,7 +55,7 @@ theorem ramseySampleListGap_lower (p m sample i j k : ℕ) (hp : 0 < p) (hm : 0 
     (hij : i < j) :
     ((((ramseySampleListGap p m sample i j k : ℚ) /
       (ramseySampleCollisionDenom i j : ℚ)) : ℚ) : ℝ) ≤
-      ramseyMaxGap p m ((sample : ℚ)/10 : ℚ) := by
+      ramseyLocalMaxGap p m ((sample : ℚ)/10 : ℚ) := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
   have compute : ramseySampleListGap p m sample i j k = ramseySampleIntegerGap p m sample i j k :=
     ramseyIntegerGapList_eq _ _ _ _
@@ -68,7 +68,7 @@ theorem ramseySampleListGap_exact (p m sample i j k : ℕ) (hp : 2 ≤ p) (hm : 
     (upper : ramseySampleListCheck p m sample num den = true)
     (attained : ramseySampleListGap p m sample i j k * (den : ℤ) =
       num * (ramseySampleCollisionDenom i j : ℤ)) :
-    ramseyMaxGap p m ((sample : ℚ)/10 : ℚ) = (((num : ℚ)/den : ℚ) : ℝ) := by
+    ramseyLocalMaxGap p m ((sample : ℚ)/10 : ℚ) = (((num : ℚ)/den : ℚ) : ℝ) := by
   have upper' := (ramseySampleListCheck_eq p m sample num den).symm.trans upper
   apply le_antisymm (ramseySampleIntegerCheck_sound p m sample hp hm num den denPos upper')
   have first : (0 : ℚ) < ramseySampleCollisionDenom i j := by
